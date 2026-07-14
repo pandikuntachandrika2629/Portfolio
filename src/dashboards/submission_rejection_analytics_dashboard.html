@@ -1,0 +1,155 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:var(--font-sans);}
+.dash{background:#0f2744;min-height:520px;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;}
+.topbar{background:#0f2744;padding:10px 16px;display:flex;align-items:center;gap:12px;border-bottom:1px solid rgba(255,255,255,0.08);}
+.topbar-title{color:#fff;font-size:13px;font-weight:500;letter-spacing:0.01em;}
+.period-pill{padding:3px 10px;border-radius:12px;font-size:11px;font-weight:500;cursor:pointer;border:none;}
+.pill-active{background:#1d6fa8;color:#fff;}
+.pill-inactive{background:rgba(255,255,255,0.1);color:rgba(255,255,255,0.6);}
+.body{display:flex;flex:1;gap:0;}
+.sidebar{background:#0a1f3d;width:180px;min-width:180px;padding:14px 12px;display:flex;flex-direction:column;gap:14px;border-right:1px solid rgba(255,255,255,0.06);}
+.filter-label{color:rgba(255,255,255,0.5);font-size:10px;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:4px;}
+.filter-select{background:rgba(255,255,255,0.06);border:0.5px solid rgba(255,255,255,0.15);border-radius:6px;color:rgba(255,255,255,0.85);font-size:11px;padding:5px 8px;width:100%;}
+.exp-btns{display:flex;gap:4px;}
+.exp-btn{flex:1;padding:4px 0;font-size:10px;border:0.5px solid rgba(255,255,255,0.2);border-radius:5px;background:rgba(255,255,255,0.05);color:rgba(255,255,255,0.6);cursor:pointer;}
+.exp-btn.active{background:#1d6fa8;color:#fff;border-color:#1d6fa8;}
+.main{flex:1;display:flex;flex-direction:column;overflow:hidden;}
+.section-hdr{background:#163456;padding:6px 14px;border-bottom:1px solid rgba(255,255,255,0.06);}
+.section-hdr-txt{color:rgba(255,255,255,0.85);font-size:10.5px;font-weight:500;}
+.matrix{overflow-x:auto;padding:0;}
+.mtable{width:100%;border-collapse:collapse;font-size:10px;}
+.mtable th{background:#0f2744;color:rgba(255,255,255,0.5);font-weight:500;padding:5px 8px;text-align:center;border-bottom:0.5px solid rgba(255,255,255,0.1);white-space:nowrap;}
+.mtable th.left{text-align:left;}
+.mtable td{padding:4px 8px;text-align:center;border-bottom:0.5px solid rgba(255,255,255,0.05);color:rgba(255,255,255,0.8);white-space:nowrap;}
+.mtable td.left{text-align:left;color:rgba(255,255,255,0.9);}
+.mtable tr:hover td{background:rgba(255,255,255,0.03);}
+.mtable .total-row td{background:rgba(255,255,255,0.05);font-weight:500;color:#fff;}
+.neg{color:#ef9797;}
+.pos{color:#6fd19a;}
+.chart-section{flex:1;padding:14px 16px;}
+.chart-title{color:rgba(255,255,255,0.7);font-size:10.5px;margin-bottom:10px;}
+.bar-chart{display:flex;align-items:flex-end;gap:8px;height:120px;padding-bottom:20px;position:relative;}
+.bar-chart::after{content:'';position:absolute;bottom:20px;left:0;right:0;height:0.5px;background:rgba(255,255,255,0.1);}
+.bar-group{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;}
+.bar-pair{display:flex;gap:3px;align-items:flex-end;height:90px;}
+.bar{border-radius:3px 3px 0 0;width:18px;display:flex;align-items:flex-start;justify-content:center;}
+.bar-lbl{font-size:8.5px;color:#fff;font-weight:500;padding-top:2px;}
+.bar-region{font-size:8px;color:rgba(255,255,255,0.5);text-align:center;margin-top:4px;line-height:1.2;}
+.legend{display:flex;gap:14px;padding:0 16px 10px;justify-content:center;}
+.leg-item{display:flex;align-items:center;gap:5px;font-size:10px;color:rgba(255,255,255,0.6);}
+.leg-dot{width:10px;height:10px;border-radius:2px;}
+</style>
+<div class="dash">
+  <div class="topbar">
+    <div class="topbar-title">Submission & Rejection Analytics</div>
+    <div style="margin-left:auto;display:flex;gap:6px;">
+      <button class="period-pill pill-inactive">MTD</button>
+      <button class="period-pill pill-inactive">QTD</button>
+      <button class="period-pill pill-inactive">WTD</button>
+      <button class="period-pill pill-active">YTD</button>
+    </div>
+  </div>
+  <div class="body">
+    <div class="sidebar">
+      <div>
+        <div class="filter-label">Week ending</div>
+        <div class="filter-select" style="padding:5px 8px;color:rgba(255,255,255,0.85);font-size:11px;">Week 48 — 28 Nov</div>
+      </div>
+      <div>
+        <div class="filter-label">Profit center</div>
+        <div class="filter-select" style="padding:5px 8px;color:rgba(255,255,255,0.5);font-size:11px;">All</div>
+      </div>
+      <div>
+        <div class="filter-label">Experience</div>
+        <div class="exp-btns">
+          <button class="exp-btn">&lt; 1 Yr</button>
+          <button class="exp-btn">&gt; 1 Yr</button>
+          <button class="exp-btn active">Total</button>
+        </div>
+      </div>
+      <div style="margin-top:auto;">
+        <div style="background:rgba(255,255,255,0.04);border-radius:8px;padding:10px;text-align:center;">
+          <div style="color:rgba(255,255,255,0.4);font-size:9px;margin-bottom:4px;">Total submissions</div>
+          <div style="color:#fff;font-size:22px;font-weight:500;">71,958</div>
+          <div style="color:#6fd19a;font-size:10px;margin-top:2px;">+4.2% vs PY</div>
+        </div>
+      </div>
+    </div>
+    <div class="main">
+      <div class="section-hdr"><span class="section-hdr-txt">Current period — Week 48 YTD &nbsp;|&nbsp; vs Prior Year</span></div>
+      <div class="matrix">
+        <table class="mtable">
+          <thead>
+            <tr>
+              <th class="left" style="width:130px;">Region</th>
+              <th># Submissions</th>
+              <th>% of Total</th>
+              <th># Accepted</th>
+              <th># Rejected</th>
+              <th>Rejection %</th>
+              <th>Target</th>
+              <th>vs PY</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="total-row"><td class="left">Total</td><td>71,958</td><td>100%</td><td>62,010</td><td>9,948</td><td>12%</td><td>9%</td><td class="neg">(12%)</td></tr>
+            <tr><td class="left">United States</td><td>12,848</td><td>18%</td><td>10,093</td><td>2,755</td><td>28%</td><td>9%</td><td class="neg">(18%)</td></tr>
+            <tr><td class="left">NE, Canada, AU &amp; NZ</td><td>12,848</td><td>18%</td><td>10,093</td><td>2,755</td><td>28%</td><td>9%</td><td class="neg">(18%)</td></tr>
+            <tr><td class="left">Switzerland, Israel &amp; South Asia</td><td>6,622</td><td>9%</td><td>5,267</td><td>1,355</td><td>14%</td><td>9%</td><td class="neg">(17%)</td></tr>
+            <tr><td class="left">Central &amp; Eastern Europe</td><td>4,960</td><td>7%</td><td>4,093</td><td>867</td><td>9%</td><td>9%</td><td class="neg">(15%)</td></tr>
+            <tr><td class="left">Asia Pacific</td><td>2,676</td><td>4%</td><td>2,101</td><td>575</td><td>6%</td><td>9%</td><td class="neg">(13%)</td></tr>
+            <tr><td class="left">Latin America</td><td>2,293</td><td>3%</td><td>1,874</td><td>419</td><td>4%</td><td>9%</td><td class="neg">(15%)</td></tr>
+            <tr><td class="left">Japan</td><td>1,657</td><td>2%</td><td>1,296</td><td>361</td><td>4%</td><td>9%</td><td class="neg">(16%)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="chart-section">
+        <div class="chart-title">Rejection rate by region — current vs prior year</div>
+        <div class="bar-chart" id="barChart"></div>
+        <div class="legend">
+          <div class="leg-item"><div class="leg-dot" style="background:#1d6fa8;"></div>Current year</div>
+          <div class="leg-item"><div class="leg-dot" style="background:#c0392b;"></div>Prior year</div>
+          <div class="leg-item"><div class="leg-dot" style="background:rgba(255,255,255,0.2);border:0.5px dashed rgba(255,255,255,0.4);"></div>Target (9%)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+const regions=[
+  {name:'United States',cur:28,py:26},
+  {name:'NE, CA & ANZ',cur:28,py:27},
+  {name:'CISSA',cur:14,py:17},
+  {name:'CEE',cur:9,py:15},
+  {name:'Asia Pacific',cur:10,py:12},
+  {name:'LatAm',cur:9,py:13},
+  {name:'Japan',cur:4,py:8}
+];
+const container=document.getElementById('barChart');
+const maxVal=32;
+regions.forEach(r=>{
+  const g=document.createElement('div');
+  g.className='bar-group';
+  const pair=document.createElement('div');
+  pair.className='bar-pair';
+  const b1=document.createElement('div');
+  b1.className='bar';
+  const h1=Math.round((r.cur/maxVal)*90);
+  b1.style.cssText=`height:${h1}px;background:#c0392b;`;
+  b1.innerHTML=`<span class="bar-lbl">${r.cur}%</span>`;
+  const b2=document.createElement('div');
+  b2.className='bar';
+  const h2=Math.round((r.py/maxVal)*90);
+  b2.style.cssText=`height:${h2}px;background:#1d6fa8;`;
+  b2.innerHTML=`<span class="bar-lbl">${r.py}%</span>`;
+  pair.appendChild(b1);
+  pair.appendChild(b2);
+  const lbl=document.createElement('div');
+  lbl.className='bar-region';
+  lbl.textContent=r.name;
+  g.appendChild(pair);
+  g.appendChild(lbl);
+  container.appendChild(g);
+});
+</script>

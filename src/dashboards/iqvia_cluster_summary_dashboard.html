@@ -1,0 +1,197 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:var(--font-sans);}
+.dash2{background:#fff;border:0.5px solid #e0dfd8;border-radius:12px;overflow:hidden;min-height:500px;display:flex;flex-direction:column;}
+.top-bar{background:#1a5276;padding:10px 16px;display:flex;align-items:center;gap:12px;}
+.top-title{color:#fff;font-size:13px;font-weight:500;}
+.iqvia-badge{margin-left:auto;background:rgba(255,255,255,0.15);border-radius:4px;padding:2px 8px;color:rgba(255,255,255,0.85);font-size:10px;letter-spacing:0.05em;}
+.tabs{display:flex;border-bottom:1.5px solid #e0dfd8;background:#f7f6f2;}
+.tab{padding:8px 18px;font-size:11.5px;color:#888;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1.5px;}
+.tab.active{color:#1a5276;font-weight:500;border-bottom-color:#1a5276;background:#fff;}
+.content{flex:1;display:flex;flex-direction:column;overflow:hidden;}
+.month-hdr{display:grid;grid-template-columns:140px repeat(3,1fr) 6px repeat(3,1fr) 6px 80px;background:#1a5276;color:#fff;font-size:9.5px;font-weight:500;text-align:center;}
+.month-label{padding:5px 4px;background:#0d3b58;grid-column:2/5;text-align:center;font-size:10px;}
+.month-label2{padding:5px 4px;background:#1a5276;grid-column:6/9;text-align:center;font-size:10px;border-left:1px solid rgba(255,255,255,0.2);}
+.col-hdrs{display:grid;grid-template-columns:140px repeat(3,1fr) 6px repeat(3,1fr) 6px 80px;background:#0d3b58;font-size:8.5px;color:rgba(255,255,255,0.75);text-align:center;}
+.col-hdr{padding:4px 2px;}
+.spacer{background:#fff;}
+.table-body{overflow-y:auto;max-height:230px;}
+.row{display:grid;grid-template-columns:140px repeat(3,1fr) 6px repeat(3,1fr) 6px 80px;border-bottom:0.5px solid #f0eeea;font-size:10px;color:#333;}
+.row:hover{background:#f7f6f2;}
+.row.total-row{background:#edf2f7;font-weight:500;color:#1a5276;}
+.cell{padding:4px 4px;text-align:center;}
+.cell.left{text-align:left;padding-left:8px;color:#1a5276;}
+.cell.sp{background:#f7f6f2;}
+.num{font-variant-numeric:tabular-nums;}
+.red-num{color:#c0392b;}
+.grn-num{color:#1e8449;}
+.chart-area{padding:14px 16px;display:flex;gap:24px;}
+.chart-panel{flex:1;}
+.chart-label{font-size:10px;color:#666;margin-bottom:10px;text-align:center;}
+.bar-group2{display:flex;align-items:flex-end;gap:6px;height:100px;border-bottom:0.5px solid #e0dfd8;padding:0 4px;}
+.cluster-bars{display:flex;gap:16px;flex-wrap:wrap;}
+.cbar-group{display:flex;flex-direction:column;align-items:center;gap:4px;}
+.cbar-pair{display:flex;gap:3px;align-items:flex-end;height:80px;}
+.cbar{border-radius:3px 3px 0 0;width:16px;}
+.cbar-lbl{font-size:7.5px;color:#666;text-align:center;max-width:60px;line-height:1.2;}
+.legend2{display:flex;gap:16px;margin-top:10px;justify-content:center;}
+.leg2{display:flex;align-items:center;gap:5px;font-size:10px;color:#555;}
+.leg-sq{width:10px;height:10px;border-radius:2px;}
+.kpi-row{display:flex;gap:10px;padding:10px 16px 0;}
+.kpi{background:#f0f4f8;border-radius:8px;flex:1;padding:8px 10px;text-align:center;}
+.kpi-val{font-size:18px;font-weight:500;color:#1a5276;}
+.kpi-lbl{font-size:9px;color:#888;margin-top:2px;}
+.kpi-delta{font-size:9.5px;margin-top:2px;}
+</style>
+<div class="dash2">
+  <div class="top-bar">
+    <div class="top-title">Summary by Cluster</div>
+    <div style="color:rgba(255,255,255,0.6);font-size:10px;margin-left:8px;">As of Aug 2025</div>
+    <div class="iqvia-badge">IQVIA</div>
+  </div>
+  <div class="kpi-row">
+    <div class="kpi"><div class="kpi-val">471</div><div class="kpi-lbl">FRs in PSA</div><div class="kpi-delta" style="color:#c0392b;">+4.2%</div></div>
+    <div class="kpi"><div class="kpi-val">260</div><div class="kpi-lbl">FR in one in EMEA</div><div class="kpi-delta" style="color:#1e8449;">-2.1%</div></div>
+    <div class="kpi"><div class="kpi-val">1,895</div><div class="kpi-lbl">UT not aligned to standard</div><div class="kpi-delta" style="color:#c0392b;">+1.9%</div></div>
+    <div class="kpi"><div class="kpi-val">2,640</div><div class="kpi-lbl">Total (EMEA)</div><div class="kpi-delta" style="color:#1e8449;">-3.4%</div></div>
+  </div>
+  <div class="tabs" style="margin-top:10px;">
+    <div class="tab active">Summary by Cluster</div>
+    <div class="tab">Summary by Offering</div>
+    <div class="tab">Detailed Analysis</div>
+  </div>
+  <div class="content">
+    <div style="display:grid;grid-template-columns:140px repeat(3,1fr) 6px repeat(3,1fr) 6px 80px;background:#0d3b58;">
+      <div style="background:#0d3b58;padding:4px;"></div>
+      <div style="grid-column:2/5;background:#1a5276;text-align:center;padding:4px 0;color:#fff;font-size:9.5px;font-weight:500;border-left:1px solid rgba(255,255,255,0.15);">Aug-25</div>
+      <div style="background:#0d3b58;"></div>
+      <div style="grid-column:6/9;background:#0d3b58;text-align:center;padding:4px 0;color:rgba(255,255,255,0.8);font-size:9.5px;font-weight:500;border-left:1px solid rgba(255,255,255,0.1);">Jul-25</div>
+      <div style="background:#0d3b58;"></div>
+      <div style="background:#154360;padding:4px;text-align:center;color:rgba(255,255,255,0.7);font-size:9px;">vs Jul</div>
+    </div>
+    <div style="display:grid;grid-template-columns:140px repeat(3,1fr) 6px repeat(3,1fr) 6px 80px;background:#163554;">
+      <div style="padding:4px 8px;color:rgba(255,255,255,0.6);font-size:8.5px;">Cluster / Country</div>
+      <div style="padding:4px 2px;text-align:center;color:rgba(255,255,255,0.6);font-size:8px;">FR in PSA</div>
+      <div style="padding:4px 2px;text-align:center;color:rgba(255,255,255,0.6);font-size:8px;">FR in EMEA</div>
+      <div style="padding:4px 2px;text-align:center;color:rgba(255,255,255,0.6);font-size:8px;">UT not std</div>
+      <div style="background:#0d3b58;"></div>
+      <div style="padding:4px 2px;text-align:center;color:rgba(255,255,255,0.6);font-size:8px;">FR in PSA</div>
+      <div style="padding:4px 2px;text-align:center;color:rgba(255,255,255,0.6);font-size:8px;">FR in EMEA</div>
+      <div style="padding:4px 2px;text-align:center;color:rgba(255,255,255,0.6);font-size:8px;">UT not std</div>
+      <div style="background:#0d3b58;"></div>
+      <div style="padding:4px 2px;text-align:center;color:rgba(255,255,255,0.6);font-size:8px;">Delta</div>
+    </div>
+    <div class="table-body">
+      <div class="row total-row">
+        <div class="cell left">EMEA Total</div>
+        <div class="cell num">471</div><div class="cell num">260</div><div class="cell num">1,895</div>
+        <div class="cell sp"></div>
+        <div class="cell num">453</div><div class="cell num">242</div><div class="cell num">1,880</div>
+        <div class="cell sp"></div>
+        <div class="cell num red-num">+3.3%</div>
+      </div>
+      <div class="row">
+        <div class="cell left">Africa, Iberia, ME & South Asia</div>
+        <div class="cell num">43</div><div class="cell num">122</div><div class="cell num">339</div>
+        <div class="cell sp"></div>
+        <div class="cell num">43</div><div class="cell num">105</div><div class="cell num">335</div>
+        <div class="cell sp"></div>
+        <div class="cell num red-num">+1.2%</div>
+      </div>
+      <div class="row">
+        <div class="cell left">East Europe</div>
+        <div class="cell num">38</div><div class="cell num">99</div><div class="cell num">251</div>
+        <div class="cell sp"></div>
+        <div class="cell num">38</div><div class="cell num">81</div><div class="cell num">257</div>
+        <div class="cell sp"></div>
+        <div class="cell num grn-num">-2.4%</div>
+      </div>
+      <div class="row">
+        <div class="cell left">EMEA Regional</div>
+        <div class="cell num">6</div><div class="cell num">23</div><div class="cell num">88</div>
+        <div class="cell sp"></div>
+        <div class="cell num">5</div><div class="cell num">22</div><div class="cell num">90</div>
+        <div class="cell sp"></div>
+        <div class="cell num grn-num">-2.2%</div>
+      </div>
+      <div class="row">
+        <div class="cell left">Germany &amp; Austria</div>
+        <div class="cell num">387</div><div class="cell num">86</div><div class="cell num">2,163</div>
+        <div class="cell sp"></div>
+        <div class="cell num">369</div><div class="cell num">84</div><div class="cell num">2,121</div>
+        <div class="cell sp"></div>
+        <div class="cell num red-num">+2.0%</div>
+      </div>
+      <div class="row">
+        <div class="cell left">Italy &amp; Greece</div>
+        <div class="cell num">21</div><div class="cell num">33</div><div class="cell num">144</div>
+        <div class="cell sp"></div>
+        <div class="cell num">22</div><div class="cell num">34</div><div class="cell num">139</div>
+        <div class="cell sp"></div>
+        <div class="cell num red-num">+1.8%</div>
+      </div>
+      <div class="row">
+        <div class="cell left">North Europe</div>
+        <div class="cell num">2</div><div class="cell num">1</div><div class="cell num">38</div>
+        <div class="cell sp"></div>
+        <div class="cell num">2</div><div class="cell num">1</div><div class="cell num">40</div>
+        <div class="cell sp"></div>
+        <div class="cell num grn-num">-1.5%</div>
+      </div>
+      <div class="row">
+        <div class="cell left">Switzerland &amp; Israel</div>
+        <div class="cell num">23</div><div class="cell num">85</div><div class="cell num">376</div>
+        <div class="cell sp"></div>
+        <div class="cell num">22</div><div class="cell num">84</div><div class="cell num">366</div>
+        <div class="cell sp"></div>
+        <div class="cell num red-num">+2.7%</div>
+      </div>
+    </div>
+    <div class="chart-area">
+      <div class="chart-panel">
+        <div class="chart-label">FR count by cluster — Aug-25 vs Jul-25</div>
+        <div class="cluster-bars" id="clusterBars"></div>
+        <div class="legend2">
+          <div class="leg2"><div class="leg-sq" style="background:#c0392b;"></div>Aug-25</div>
+          <div class="leg2"><div class="leg-sq" style="background:#1a5276;"></div>Jul-25</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+const clusters=[
+  {name:'Africa, Iberia,\nME & S.Asia',aug:532,jul:481},
+  {name:'East\nEurope',aug:388,jul:376},
+  {name:'EMEA\nRegional',aug:1592,jul:1480},
+  {name:'Germany\n& Austria',aug:103,jul:104},
+  {name:'Italy\n& Greece',aug:185,jul:195},
+  {name:'North\nEurope',aug:227,jul:183},
+  {name:'Switzerland\n& Israel',aug:48,jul:45}
+];
+const cont=document.getElementById('clusterBars');
+const maxV=Math.max(...clusters.map(c=>Math.max(c.aug,c.jul)));
+clusters.forEach(c=>{
+  const g=document.createElement('div');
+  g.className='cbar-group';
+  const pair=document.createElement('div');
+  pair.className='cbar-pair';
+  const b1=document.createElement('div');
+  b1.className='cbar';
+  const h1=Math.round((c.aug/maxV)*76);
+  b1.style.cssText=`height:${h1}px;background:#c0392b;`;
+  const b2=document.createElement('div');
+  b2.className='cbar';
+  const h2=Math.round((c.jul/maxV)*76);
+  b2.style.cssText=`height:${h2}px;background:#1a5276;`;
+  pair.appendChild(b1);
+  pair.appendChild(b2);
+  const lbl=document.createElement('div');
+  lbl.className='cbar-lbl';
+  lbl.style.whiteSpace='pre-line';
+  lbl.textContent=c.name;
+  g.appendChild(pair);
+  g.appendChild(lbl);
+  cont.appendChild(g);
+});
+</script>
