@@ -81,7 +81,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Portfolio of Chandrika Pandikunta, a Power BI Developer and BI Platform Administrator with 4+ years building enterprise BI solutions.",
+          "Portfolio of Chandrika Pandikunta, a Power BI Developer and BI Platform Administrator with 4 years building enterprise BI solutions.",
       },
       { name: "author", content: "Chandrika Pandikunta" },
       { property: "og:title", content: "Chandrika Pandikunta — Power BI Developer" },

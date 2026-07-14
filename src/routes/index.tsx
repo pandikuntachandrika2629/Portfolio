@@ -17,7 +17,7 @@ export const Route = createFileRoute("/")({
 /* ------------------------------------------------------------------ */
 
 const STATS = [
-  { value: 4, suffix: "+", label: "Years of Experience" },
+  { value: 4, suffix: "", label: "Years of Experience" },
   { value: 3000, suffix: "+", label: "Users Supported" },
   { value: 50, suffix: "%", label: "Reduction in P1 Incidents" },
   { value: 1, suffix: "", label: "Microsoft PL-300 Certified" },
@@ -42,7 +42,7 @@ const SKILL_GROUPS: { title: string; icon: string; items: string[] }[] = [
   {
     title: "ETL & Data Engineering",
     icon: "⚙️",
-    items: ["Power Query (M)", "SQL (Advanced)", "Stored Procedures", "Multi-Source Integration", "Data Cleansing"],
+    items: ["Power Query (M)", "SQL", "Multi-Source Integration", "Data Cleansing"],
   },
   {
     title: "Platform Administration",
@@ -52,12 +52,12 @@ const SKILL_GROUPS: { title: string; icon: string; items: string[] }[] = [
   {
     title: "Security & Governance",
     icon: "🔐",
-    items: ["Row-Level Security (RLS)", "Object-Level Security (OLS)", "Azure AD / Entra RBAC", "Workspace Governance", "Audit & Compliance"],
+    items: ["Row-Level Security (RLS)", "Object-Level Security (OLS)", "Workspace Governance", "Audit & Compliance"],
   },
   {
     title: "Connectivity & Infrastructure",
     icon: "🌐",
-    items: ["SQL Server", "Excel", "SharePoint", "Azure", "REST APIs", "On-Prem & Cloud Databases"],
+    items: ["SQL Server", "Excel", "SharePoint", "Azure", "On-Prem & Cloud Databases"],
   },
 ];
 
@@ -86,7 +86,7 @@ const EXPERIENCE = [
     ],
   },
   {
-    company: "HCL Tech (NVIDIA Graphics India Pvt Ltd)",
+    company: "HCL Tech",
     role: "Data Analyst Intern",
     location: "Bengaluru, India",
     period: "6 Months",
@@ -130,7 +130,7 @@ const PROJECTS = [
       "Designed dynamic RLS to enforce regional compliance boundaries across reporting teams.",
       "Administered an enterprise tenant serving 3,000+ users with clustered gateways for secure connectivity.",
       "Implemented automated audit-log monitoring, capacity planning, and load optimization.",
-      "Provided L2/L3 support aligned with ITIL and ServiceNow; RCA reduced P1 incidents by 50%.",
+      "Provided L2/L3 support.",
     ],
     stack: ["Power BI Service", "DirectQuery", "Composite Models", "RLS", "Azure AD", "ServiceNow", "ITIL"],
     dashboard: submissionRejectionDashboard,
@@ -157,7 +157,7 @@ function Portfolio() {
         <Skills />
         <Experience />
         <Projects />
-        <Visuals />
+        {/* <Visuals /> */}
         <Education />
         <Contact />
       </main>
@@ -223,7 +223,7 @@ function Hero() {
             Power BI Developer &amp; BI Platform Administrator
           </p>
           <p className="mt-4 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-            Turning raw data into decisions. 4+ years building enterprise BI solutions —
+            Turning raw data into decisions. 4 years building enterprise BI solutions —
             from semantic models and DAX to tenant administration for thousands of users.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
@@ -269,7 +269,7 @@ function Hero() {
               </div>
             </div>
             <div className="absolute -top-3 -right-3 rounded-full border border-border bg-card px-4 py-2 text-xs font-semibold shadow-soft">
-              <span className="text-gradient">4+ yrs</span> enterprise BI
+              <span className="text-gradient">4 yrs</span> enterprise BI
             </div>
           </div>
         </Reveal>
